@@ -50,8 +50,6 @@ class FcmService {
     await _subscribe(messaging);
   }
 
-  /// On the web the permission prompt must come from a tap (Safari), so this
-  /// never asks: it subscribes, shows the banner, or switches donor status off.
   Future<void> _initializeWeb(FirebaseMessaging messaging) async {
     final settings = await messaging.getNotificationSettings();
     switch (webPushActionFor(settings.authorizationStatus)) {
@@ -60,9 +58,6 @@ class FcmService {
         try {
           await _subscribe(messaging);
         } catch (e) {
-          // getToken fails on the web for real reasons (wrong VAPID key,
-          // service worker not served, iOS push service). Stay "not set up",
-          // so ensureEnabled returns false and the donor switch stays off.
           _initialized = false;
           debugPrint('FCM web subscribe failed: $e');
         }
@@ -78,7 +73,6 @@ class FcmService {
     }
   }
 
-  /// Sends the device token to the server and listens for messages.
   Future<void> _subscribe(FirebaseMessaging messaging) async {
     // Get the token and send to backend
     final token = await messaging.getToken(
@@ -131,9 +125,8 @@ class FcmService {
     return _initialized;
   }
 
-  /// Called from a tap. Safari drops the prompt if anything is awaited
-  /// before it, so requestPermission is the first await here.
   Future<bool> _ensureEnabledWeb(FirebaseMessaging messaging) async {
+    // Must stay the first await: Safari drops the prompt otherwise.
     final settings = await messaging.requestPermission(
       alert: true,
       badge: true,

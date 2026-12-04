@@ -1,12 +1,4 @@
 #!/bin/sh
-# Builds the web app (release) and its container image on this machine.
-#
-#   FCM_VAPID_KEY=<key> WEB_APP_URL=https://<stg web app host> tool/build_web_image.sh dev
-#   FCM_VAPID_KEY=<key> tool/build_web_image.sh prod        # tag: prod
-#
-# Uses the environment's gitignored Firebase files (firebase_options_<env>.dart
-# and lib/firebase/web/<env>/firebase-config.js). Push the image yourself:
-#   docker push ghcr.io/hayatuk/hayatuk-web:<tag>
 set -eu
 
 env="${1:-}"
@@ -27,9 +19,6 @@ cd "$(dirname "$0")/.."
   echo "missing lib/firebase/firebase_options_$env.dart" >&2; exit 1; }
 tool/use_firebase_env.sh "$env"
 
-# --wasm: browsers with WasmGC (Safari 18.2+ / iOS 18.2+) get the skwasm
-# renderer, much smoother than CanvasKit on iPhone; older ones fall back to
-# the JS + CanvasKit build that is shipped alongside.
 flutter build web --wasm --release \
   --dart-define=ENV="$env" \
   --dart-define=API_URL="$url/api/v1" \

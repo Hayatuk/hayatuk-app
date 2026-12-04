@@ -4,8 +4,6 @@ import 'package:hayatuk/core/fcm/fcm_service.dart';
 import 'package:hayatuk/core/fcm/web_push_policy.dart';
 import 'package:hayatuk/l10n/generated/app_localizations.dart';
 
-/// Web only: asks for notification permission from a tap, which is the only
-/// way Safari shows the prompt. Hidden unless [webPushPromptProvider] is set.
 class EnableNotificationsBanner extends ConsumerWidget {
   const EnableNotificationsBanner({super.key});
 
@@ -24,7 +22,7 @@ class EnableNotificationsBanner extends ConsumerWidget {
             const SizedBox(width: 12),
             Expanded(child: Text(l10n.enableNotificationsBody)),
             TextButton(
-              // No await before this call: Safari needs it straight from the tap.
+              // Safari prompts only when called straight from the tap.
               onPressed: () => ref.read(fcmServiceProvider).ensureEnabled(),
               child: Text(l10n.enableNotificationsAction),
             ),

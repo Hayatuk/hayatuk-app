@@ -1,12 +1,8 @@
 :80 {
 	root * /srv
-	# Single-page app: unknown paths (e.g. /requests/<id>/detail from a push
-	# notification) get index.html, and the Flutter router takes over.
 	try_files {path} /index.html
 	file_server
 
-	# Flutter's file names carry no content hash (main.dart.js...), so every
-	# file is revalidated (cheap 304 via ETag). An iPhone then always picks
-	# up a new release and the current push service worker.
+	# File names have no content hash, so revalidate everything.
 	header Cache-Control "no-cache"
 }

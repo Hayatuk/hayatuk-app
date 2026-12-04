@@ -9,7 +9,6 @@ const _iphoneChrome =
     'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) '
     'AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/126.0.6478.54 '
     'Mobile/15E148 Safari/604.1';
-// iPadOS Safari asks for the desktop site by default and reports a Mac.
 const _macSafari =
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 '
     '(KHTML, like Gecko) Version/17.5 Safari/605.1.15';

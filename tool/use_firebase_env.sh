@@ -1,10 +1,4 @@
 #!/bin/sh
-# Picks the Firebase web config for a build, the way Gradle picks
-# android/app/src/<flavor>/google-services.json. Run before
-# `flutter run -d chrome` or `flutter build web`:
-#
-#   tool/use_firebase_env.sh dev
-#   tool/use_firebase_env.sh prod
 set -eu
 
 env="${1:-}"

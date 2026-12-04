@@ -19,7 +19,6 @@ void main() {
     uri: Uri.parse(location),
   );
 
-  /// Follows redirects the way go_router does, failing on a loop.
   String settle(String location, WebPlatform platform, {bool init = false}) {
     final seen = <String>{location};
     var current = location;

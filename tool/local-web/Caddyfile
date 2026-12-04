@@ -1,11 +1,3 @@
-# Local testing only: serves the web app and the API on one origin, like the
-# server does, so the browser needs no CORS. Started by tool/local_web.sh.
-#
-#   http://localhost:8080/api/*  -> the API ($API_UPSTREAM)
-#   http://localhost:8080/*      -> `flutter run -d web-server` ($FLUTTER_UPSTREAM)
-#
-# localhost counts as a secure context, so notifications and the push service
-# worker work over plain http here.
 {
 	auto_https off
 	admin off
@@ -14,13 +6,11 @@
 :{$PROXY_PORT:8080} {
 	handle /api/* {
 		reverse_proxy {$API_UPSTREAM:http://127.0.0.1:3000} {
-			# A remote API (https) expects its own host name, not localhost.
 			header_up Host {upstream_hostport}
 		}
 	}
 	handle {
-		# Flutter's web server binds IPv4 or IPv6 depending on the machine:
-		# try both, first one that answers wins.
+		# Flutter binds IPv4 or IPv6 depending on the machine.
 		reverse_proxy {$FLUTTER_UPSTREAM:127.0.0.1:5050 [::1]:5050} {
 			lb_policy first
 			lb_try_duration 2s

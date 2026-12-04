@@ -26,7 +26,6 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/splash',
     refreshListenable: _AuthListenable(ref),
     redirect: (context, state) {
-      // iPhone-only web build: other browsers never reach the app.
       final auth = ref.read(authControllerProvider);
       return appRedirect(
         isWeb: kIsWeb,

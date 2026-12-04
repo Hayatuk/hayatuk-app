@@ -4,7 +4,6 @@ class AppConfig {
   static const apiUrl = String.fromEnvironment('API_URL');
   static const env = String.fromEnvironment('ENV');
 
-  /// Web Push certificate key from Firebase, needed for push on the web only.
   static const fcmVapidKey = String.fromEnvironment('FCM_VAPID_KEY');
 
   static void assertValid() {

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hayatuk/l10n/generated/app_localizations.dart';
 
-/// Shown to iPhone/iPad visitors in a browser tab. iOS only delivers web
-/// push to web apps added to the Home Screen, so the app starts from there.
 class InstallGuideScreen extends StatelessWidget {
   const InstallGuideScreen({super.key});
 

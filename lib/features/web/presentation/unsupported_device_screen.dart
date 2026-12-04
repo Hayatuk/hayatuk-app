@@ -7,8 +7,6 @@ const _playStoreUrl =
     'https://play.google.com/store/apps/details?id=io.github.hayatuk.hayatuk';
 const _websiteUrl = 'https://hayatuk.org';
 
-/// Shown to Android and desktop browsers: the web build is for iPhone only.
-/// Android has the native app; a desktop has no GPS for nearby requests.
 class UnsupportedDeviceScreen extends StatelessWidget {
   const UnsupportedDeviceScreen({super.key, required this.platform});
 

@@ -2,8 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:hayatuk/core/location/location_service.dart';
 
-/// A Geolocator like the web one: permission granted, a fresh fix available,
-/// but no last known position (geolocator_web throws for it).
 class _WebLikeGeolocator extends GeolocatorPlatform {
   _WebLikeGeolocator(this.fix);
 

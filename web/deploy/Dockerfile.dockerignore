@@ -1,4 +1,3 @@
-# Only the web build and the Caddyfile go into the image.
 *
 !build/web
 !web/deploy/Caddyfile

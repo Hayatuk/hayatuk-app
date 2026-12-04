@@ -9,8 +9,6 @@ export 'web_environment_stub.dart' show WebEnvironment;
 
 WebEnvironment readWebEnvironment() {
   final navigator = web.window.navigator;
-  // Safari exposes the non-standard `navigator.standalone` for Home Screen
-  // apps; other browsers use the display-mode media query.
   final legacyStandalone =
       (navigator as JSObject)
           .getProperty<JSAny?>('standalone'.toJS)

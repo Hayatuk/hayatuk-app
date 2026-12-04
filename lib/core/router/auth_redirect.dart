@@ -1,4 +1,3 @@
-/// Pages a signed-out user may see.
 const _authRoutes = {
   '/login',
   '/register',
@@ -6,12 +5,6 @@ const _authRoutes = {
   '/reset-password',
 };
 
-/// Where the router sends [uri] for the current session state, or null to
-/// stay.
-///
-/// A page the user could not open yet (session still loading, or signed out)
-/// is remembered in a `from` query parameter through /splash and /login, so
-/// opening a notification link lands on that request once signed in.
 String? authRedirect({
   required bool isInitialized,
   required bool isAuthenticated,
@@ -37,13 +30,11 @@ String? authRedirect({
   return null;
 }
 
-/// The location worth coming back to, or null for the default landing pages.
 String? _remember(Uri uri) {
   if (uri.path == '/home' || _authRoutes.contains(uri.path)) return null;
   return _safeFrom(uri.toString());
 }
 
-/// Only in-app paths: no other site, no protocol-relative `//host`.
 String? _safeFrom(String? from) {
   if (from == null || !from.startsWith('/') || from.startsWith('//')) {
     return null;

@@ -49,8 +49,6 @@ class LocationService {
     }
   }
 
-  /// The cached position, or null when the platform has none to give: the
-  /// web has no such cache (geolocator_web throws), so ask for a fresh fix.
   Future<Position?> _lastKnownPosition() async {
     try {
       return await Geolocator.getLastKnownPosition();

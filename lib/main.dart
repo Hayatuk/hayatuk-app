@@ -14,8 +14,6 @@ import 'core/locale/locale_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // On the web, use real paths (/requests/<id>/detail) instead of #/ so links
-  // from push notifications open the right page. No-op on other platforms.
   usePathUrlStrategy();
   AppConfig.assertValid();
   await Firebase.initializeApp(
