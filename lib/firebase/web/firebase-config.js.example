@@ -1,0 +1,13 @@
+// Template — copy to lib/firebase/web/dev/firebase-config.js and
+// lib/firebase/web/prod/firebase-config.js, each filled in with the web app
+// config of that Firebase project (same values as the `web` options in
+// lib/firebase/firebase_options_<env>.dart). The real files are gitignored.
+// tool/use_firebase_env.sh <env> copies the right one to web/firebase-config.js.
+self.firebaseConfig = {
+  apiKey: 'YOUR_WEB_API_KEY',
+  appId: 'YOUR_WEB_APP_ID',
+  messagingSenderId: 'YOUR_SENDER_ID',
+  projectId: 'your-project',
+  authDomain: 'your-project.firebaseapp.com',
+  storageBucket: 'your-project.firebasestorage.app',
+};

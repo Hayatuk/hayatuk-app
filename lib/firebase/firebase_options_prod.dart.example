@@ -8,7 +8,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptionsProd {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError('Not configured for web.');
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -25,6 +25,15 @@ class DefaultFirebaseOptionsProd {
     appId: 'YOUR_PROD_ANDROID_APP_ID',
     messagingSenderId: 'YOUR_PROD_SENDER_ID',
     projectId: 'your-project-prod',
+    storageBucket: 'your-project-prod.firebasestorage.app',
+  );
+
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'YOUR_PROD_WEB_API_KEY',
+    appId: 'YOUR_PROD_WEB_APP_ID',
+    messagingSenderId: 'YOUR_PROD_SENDER_ID',
+    projectId: 'your-project-prod',
+    authDomain: 'your-project-prod.firebaseapp.com',
     storageBucket: 'your-project-prod.firebasestorage.app',
   );
 }

@@ -222,5 +222,18 @@
   "aftercareNoExercise": "تجنب التمارين الشاقة اليوم",
   "aftercareEligibleAgain": "ستكون مؤهلاً للتبرع مجددًا في {date}",
   "hospital": "المستشفى",
-  "hospitalHint": "مثال: مستشفى باتنة"
+  "hospitalHint": "مثال: مستشفى باتنة",
+  "installTitle": "ثبّت حياتك على iPhone",
+  "installWhy": "لا يمكن لحياتك تنبيهك بطلبات الدم القريبة إلا بعد إضافته إلى الشاشة الرئيسية.",
+  "installStepShare": "اضغط على زر المشاركة في Safari",
+  "installStepAdd": "اختر «إضافة إلى الشاشة الرئيسية»",
+  "installStepOpen": "افتح حياتك من الشاشة الرئيسية",
+  "installUseSafari": "تستخدم Chrome أو متصفحاً آخر؟ افتح هذه الصفحة في Safari أولاً.",
+  "unsupportedTitle": "حياتك تطبيق للهاتف",
+  "unsupportedAndroidBody": "على Android، ثبّت حياتك من Google Play لتلقي تنبيهات طلبات الدم القريبة منك.",
+  "unsupportedDesktopBody": "يعمل حياتك على الهاتف، حيث يستخدم موقعك للعثور على طلبات الدم القريبة منك. افتح hayatuk.org على هاتفك للحصول عليه.",
+  "getOnGooglePlay": "احصل عليه من Google Play",
+  "visitWebsite": "زيارة hayatuk.org",
+  "enableNotificationsBody": "فعّل الإشعارات لتصلك طلبات الدم القريبة منك.",
+  "enableNotificationsAction": "تفعيل"
 }

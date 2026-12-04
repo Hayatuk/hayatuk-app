@@ -590,4 +590,48 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hospitalHint => 'ex. CHU Batna';
+
+  @override
+  String get installTitle => 'Installez Hayatuk sur votre iPhone';
+
+  @override
+  String get installWhy =>
+      'Hayatuk ne peut vous alerter des demandes de sang proches qu\'une fois sur votre écran d\'accueil.';
+
+  @override
+  String get installStepShare => 'Touchez le bouton Partager dans Safari';
+
+  @override
+  String get installStepAdd => 'Choisissez « Sur l\'écran d\'accueil »';
+
+  @override
+  String get installStepOpen => 'Ouvrez Hayatuk depuis votre écran d\'accueil';
+
+  @override
+  String get installUseSafari =>
+      'Vous utilisez Chrome ou un autre navigateur ? Ouvrez d\'abord cette page dans Safari.';
+
+  @override
+  String get unsupportedTitle => 'Hayatuk est une application mobile';
+
+  @override
+  String get unsupportedAndroidBody =>
+      'Sur Android, installez Hayatuk depuis Google Play pour recevoir les alertes de demandes de sang près de chez vous.';
+
+  @override
+  String get unsupportedDesktopBody =>
+      'Hayatuk fonctionne sur téléphone, où il utilise votre position pour trouver les demandes de sang proches. Ouvrez hayatuk.org sur votre téléphone pour l\'obtenir.';
+
+  @override
+  String get getOnGooglePlay => 'Disponible sur Google Play';
+
+  @override
+  String get visitWebsite => 'Visiter hayatuk.org';
+
+  @override
+  String get enableNotificationsBody =>
+      'Activez les notifications pour être averti des demandes de sang près de chez vous.';
+
+  @override
+  String get enableNotificationsAction => 'Activer';
 }

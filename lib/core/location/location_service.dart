@@ -30,7 +30,7 @@ class LocationService {
     }
 
     try {
-      final knownPos = await Geolocator.getLastKnownPosition();
+      final knownPos = await _lastKnownPosition();
 
       if (knownPos != null &&
           DateTime.now().difference(knownPos.timestamp) <
@@ -46,6 +46,16 @@ class LocationService {
       );
     } on TimeoutException {
       throw const LocationException(LocationErrorType.timeout);
+    }
+  }
+
+  /// The cached position, or null when the platform has none to give: the
+  /// web has no such cache (geolocator_web throws), so ask for a fresh fix.
+  Future<Position?> _lastKnownPosition() async {
+    try {
+      return await Geolocator.getLastKnownPosition();
+    } catch (_) {
+      return null;
     }
   }
 }
