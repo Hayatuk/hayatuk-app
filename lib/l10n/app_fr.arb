@@ -222,5 +222,18 @@
   "aftercareNoExercise": "Évitez le sport intense aujourd'hui",
   "aftercareEligibleAgain": "Vous pourrez donner à nouveau le {date}",
   "hospital": "Hôpital",
-  "hospitalHint": "ex. CHU Batna"
+  "hospitalHint": "ex. CHU Batna",
+  "installTitle": "Installez Hayatuk sur votre iPhone",
+  "installWhy": "Hayatuk ne peut vous alerter des demandes de sang proches qu'une fois sur votre écran d'accueil.",
+  "installStepShare": "Touchez le bouton Partager dans Safari",
+  "installStepAdd": "Choisissez « Sur l'écran d'accueil »",
+  "installStepOpen": "Ouvrez Hayatuk depuis votre écran d'accueil",
+  "installUseSafari": "Vous utilisez Chrome ou un autre navigateur ? Ouvrez d'abord cette page dans Safari.",
+  "unsupportedTitle": "Hayatuk est une application mobile",
+  "unsupportedAndroidBody": "Sur Android, installez Hayatuk depuis Google Play pour recevoir les alertes de demandes de sang près de chez vous.",
+  "unsupportedDesktopBody": "Hayatuk fonctionne sur téléphone, où il utilise votre position pour trouver les demandes de sang proches. Ouvrez hayatuk.org sur votre téléphone pour l'obtenir.",
+  "getOnGooglePlay": "Disponible sur Google Play",
+  "visitWebsite": "Visiter hayatuk.org",
+  "enableNotificationsBody": "Activez les notifications pour être averti des demandes de sang près de chez vous.",
+  "enableNotificationsAction": "Activer"
 }

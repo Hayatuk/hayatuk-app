@@ -1,0 +1,8 @@
+self.firebaseConfig = {
+  apiKey: 'YOUR_WEB_API_KEY',
+  appId: 'YOUR_WEB_APP_ID',
+  messagingSenderId: 'YOUR_SENDER_ID',
+  projectId: 'your-project',
+  authDomain: 'your-project.firebaseapp.com',
+  storageBucket: 'your-project.firebasestorage.app',
+};
