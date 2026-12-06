@@ -56,8 +56,11 @@ app.*.map.json
 # `flutterfire configure` per the README.
 android/app/google-services.json
 android/app/src/*/google-services.json
+ios/Runner/*/GoogleService-Info.plist
 ios/Runner/GoogleService-Info.plist
 firebase_dev.json
 firebase_prod.json
 lib/firebase/firebase_options_dev.dart
 lib/firebase/firebase_options_prod.dart
+lib/firebase/web/*/firebase-config.js
+web/firebase-config.js

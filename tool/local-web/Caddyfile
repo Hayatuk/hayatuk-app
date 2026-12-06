@@ -1,0 +1,20 @@
+{
+	auto_https off
+	admin off
+}
+
+:{$PROXY_PORT:8080} {
+	handle /api/* {
+		reverse_proxy {$API_UPSTREAM:http://127.0.0.1:3000} {
+			header_up Host {upstream_hostport}
+		}
+	}
+	handle {
+		# Flutter binds IPv4 or IPv6 depending on the machine.
+		reverse_proxy {$FLUTTER_UPSTREAM:127.0.0.1:5050 [::1]:5050} {
+			lb_policy first
+			lb_try_duration 2s
+			fail_duration 10s
+		}
+	}
+}

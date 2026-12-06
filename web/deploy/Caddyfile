@@ -1,0 +1,8 @@
+:80 {
+	root * /srv
+	try_files {path} /index.html
+	file_server
+
+	# File names have no content hash, so revalidate everything.
+	header Cache-Control "no-cache"
+}

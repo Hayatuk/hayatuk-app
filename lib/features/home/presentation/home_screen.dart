@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hayatuk/core/fcm/enable_notifications_banner.dart';
 import 'package:hayatuk/core/blood/blood_type.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -108,7 +109,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final user = ref.watch(userControllerProvider).user;
     final nearby = ref.watch(nearbyRequestsControllerProvider);
 
-    return Scaffold(body: SafeArea(child: _buildBody(user!, nearby)));
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            const EnableNotificationsBanner(),
+            Expanded(child: _buildBody(user!, nearby)),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _buildBody(User user, NearbyRequestsState nearby) {

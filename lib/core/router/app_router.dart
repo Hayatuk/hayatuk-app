@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hayatuk/core/router/app_redirect.dart';
+import 'package:hayatuk/core/web/web_gate.dart';
 import 'package:hayatuk/core/widgets/scaffold_with_nav.dart';
 import 'package:hayatuk/features/auth/presentation/auth_providers.dart';
 import 'package:hayatuk/features/auth/presentation/forgot_password_screen.dart';
@@ -16,6 +18,8 @@ import 'package:hayatuk/features/request/presentation/requests_screen.dart';
 import 'package:hayatuk/features/user/presentation/change_password_screen.dart';
 import 'package:hayatuk/features/user/presentation/edit_profile_screen.dart';
 import 'package:hayatuk/features/user/presentation/profile_screen.dart';
+import 'package:hayatuk/features/web/presentation/install_guide_screen.dart';
+import 'package:hayatuk/features/web/presentation/unsupported_device_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -23,29 +27,23 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: _AuthListenable(ref),
     redirect: (context, state) {
       final auth = ref.read(authControllerProvider);
-
-      if (!auth.isInitialized) {
-        return state.uri.path == '/splash' ? null : '/splash';
-      }
-
-      if (state.uri.path == '/splash') {
-        return auth.isAuthenticated ? '/home' : '/login';
-      }
-
-      final isAuthenticated = auth.isAuthenticated;
-      final isAuthRoute =
-          state.uri.path == '/login' ||
-          state.uri.path == '/register' ||
-          state.uri.path == '/forgot-password' ||
-          state.uri.path == '/reset-password';
-
-      if (!isAuthenticated && !isAuthRoute) return '/login';
-      if (isAuthenticated && isAuthRoute) return '/home';
-
-      return null;
+      return appRedirect(
+        isWeb: kIsWeb,
+        isRelease: kReleaseMode,
+        platform: ref.read(webPlatformProvider),
+        isInitialized: auth.isInitialized,
+        isAuthenticated: auth.isAuthenticated,
+        uri: state.uri,
+      );
     },
     routes: [
       GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
+      GoRoute(path: '/install', builder: (_, _) => const InstallGuideScreen()),
+      GoRoute(
+        path: '/unsupported',
+        builder: (_, _) =>
+            UnsupportedDeviceScreen(platform: ref.read(webPlatformProvider)),
+      ),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
       GoRoute(
