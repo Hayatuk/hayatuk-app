@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Icon + text row used by the donation guidance sheets.
 class GuideItemRow extends StatelessWidget {
