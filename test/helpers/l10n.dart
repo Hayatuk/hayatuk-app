@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:hayatuk/l10n/generated/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Wraps [child] in a MaterialApp with the app's localization setup,
 /// so widgets that call AppLocalizations.of(context) work in tests.

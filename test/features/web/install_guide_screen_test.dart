@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hayatuk/core/web/web_platform.dart';
 import 'package:hayatuk/features/web/presentation/install_guide_screen.dart';
