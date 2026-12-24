@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon/icon.png" width="120" alt="Hayatuk logo"/>
+  <img src="assets/icon/icon_android.png" width="120" alt="Hayatuk logo"/>
 </p>
 
 <h1 align="center">Hayatuk</h1>
