@@ -14,6 +14,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.50.2
 
       # Firebase config is gitignored; provide compilable stand-ins so
       # `flutter analyze` (which compiles all of lib/) succeeds. These are

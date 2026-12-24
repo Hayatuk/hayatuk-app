@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1161,6 +1158,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'e.g. CHU Batna'**
   String get hospitalHint;
+
+  /// No description provided for @installTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Install Hayatuk on your iPhone'**
+  String get installTitle;
+
+  /// No description provided for @installWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Hayatuk can only alert you to blood requests nearby once it\'s on your Home Screen.'**
+  String get installWhy;
+
+  /// No description provided for @installStepShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the Share button in Safari'**
+  String get installStepShare;
+
+  /// No description provided for @installStepAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose \"Add to Home Screen\"'**
+  String get installStepAdd;
+
+  /// No description provided for @installStepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Hayatuk from your Home Screen'**
+  String get installStepOpen;
+
+  /// No description provided for @installUseSafari.
+  ///
+  /// In en, this message translates to:
+  /// **'Using Chrome or another browser? Open this page in Safari first.'**
+  String get installUseSafari;
+
+  /// No description provided for @unsupportedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hayatuk is a mobile app'**
+  String get unsupportedTitle;
+
+  /// No description provided for @unsupportedAndroidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On Android, install Hayatuk from Google Play to get alerts for blood requests near you.'**
+  String get unsupportedAndroidBody;
+
+  /// No description provided for @unsupportedDesktopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Hayatuk works on phones, where it uses your location to find blood requests near you. Open hayatuk.org on your phone to get it.'**
+  String get unsupportedDesktopBody;
+
+  /// No description provided for @getOnGooglePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Get it on Google Play'**
+  String get getOnGooglePlay;
+
+  /// No description provided for @visitWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit hayatuk.org'**
+  String get visitWebsite;
+
+  /// No description provided for @enableNotificationsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications to hear about blood requests near you.'**
+  String get enableNotificationsBody;
+
+  /// No description provided for @enableNotificationsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get enableNotificationsAction;
 }
 
 class _AppLocalizationsDelegate

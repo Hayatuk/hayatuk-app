@@ -84,6 +84,50 @@ Place the per-flavor `google-services.json` under `android/app/src/dev/` and
 without the CLI, copy the `*.example` templates in `lib/firebase/` and fill in
 your values.
 
+### Web app (iPhone)
+
+On iPhone, Hayatuk runs as a web app added to the Home Screen (iOS 16.4+ for
+push). The web build only lets iPhones and iPads in: Android browsers are sent
+to Google Play and desktops to the website. This check only runs in release
+builds, so `flutter run` (debug) works in desktop Chrome.
+
+Like Android (`android/app/src/<env>/google-services.json`) and iOS
+(`ios/Runner/<env>/GoogleService-Info.plist`), each environment has its own
+Firebase files, all gitignored:
+
+1. Web options in `lib/firebase/firebase_options_<env>.dart`:
+   `flutterfire configure --platforms=web` (or fill in the `web` block of the
+   `*.example` files).
+2. `lib/firebase/web/<env>/firebase-config.js`, from
+   `lib/firebase/web/firebase-config.js.example`, with the same web config. The
+   push service worker (`web/firebase-messaging-sw.js`) loads it.
+3. The Web Push certificate key of that project (Firebase console → Cloud
+   Messaging), passed as `--dart-define=FCM_VAPID_KEY=...`.
+
+Flutter web has no flavors, so pick the environment's config before each run
+or build with `tool/use_firebase_env.sh dev|prod`, and pass the matching `ENV`.
+
+Releases are built by hand: `tool/build_web_image.sh dev|prod [tag]` builds
+the release web app with that environment's Firebase files and packs it into a
+small Caddy image (see `web/deploy/`), `ghcr.io/hayatuk/hayatuk-web:<tag>`
+(`stg` for dev, `prod` for prod by default). It needs `FCM_VAPID_KEY`, and
+`WEB_APP_URL` for dev. Push the image to a registry, or copy it to the server
+with `docker save | ssh <server> docker load`.
+
+```bash
+# terminal 1: proxy (API from `make dev` on :3000, or pass another API URL)
+tool/local_web.sh
+
+# terminal 2: the app
+tool/use_firebase_env.sh dev
+flutter run -d web-server --web-hostname 127.0.0.1 --web-port 5050 \
+  --dart-define=ENV=dev \
+  --dart-define=API_URL=http://localhost:8080/api/v1 \
+  --dart-define=FCM_VAPID_KEY=<your-vapid-key>
+```
+
+Then open http://localhost:8080 in Chrome.
+
 ### Run
 
 Requires the `ENV` and `API_URL` dart-defines — the app fails fast at startup if

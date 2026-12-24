@@ -232,5 +232,18 @@
     }
   },
   "hospital": "Hospital",
-  "hospitalHint": "e.g. CHU Batna"
+  "hospitalHint": "e.g. CHU Batna",
+  "installTitle": "Install Hayatuk on your iPhone",
+  "installWhy": "Hayatuk can only alert you to blood requests nearby once it's on your Home Screen.",
+  "installStepShare": "Tap the Share button in Safari",
+  "installStepAdd": "Choose \"Add to Home Screen\"",
+  "installStepOpen": "Open Hayatuk from your Home Screen",
+  "installUseSafari": "Using Chrome or another browser? Open this page in Safari first.",
+  "unsupportedTitle": "Hayatuk is a mobile app",
+  "unsupportedAndroidBody": "On Android, install Hayatuk from Google Play to get alerts for blood requests near you.",
+  "unsupportedDesktopBody": "Hayatuk works on phones, where it uses your location to find blood requests near you. Open hayatuk.org on your phone to get it.",
+  "getOnGooglePlay": "Get it on Google Play",
+  "visitWebsite": "Visit hayatuk.org",
+  "enableNotificationsBody": "Turn on notifications to hear about blood requests near you.",
+  "enableNotificationsAction": "Turn on"
 }

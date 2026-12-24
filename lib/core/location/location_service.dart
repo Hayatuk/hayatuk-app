@@ -30,7 +30,7 @@ class LocationService {
     }
 
     try {
-      final knownPos = await Geolocator.getLastKnownPosition();
+      final knownPos = await _lastKnownPosition();
 
       if (knownPos != null &&
           DateTime.now().difference(knownPos.timestamp) <
@@ -46,6 +46,14 @@ class LocationService {
       );
     } on TimeoutException {
       throw const LocationException(LocationErrorType.timeout);
+    }
+  }
+
+  Future<Position?> _lastKnownPosition() async {
+    try {
+      return await Geolocator.getLastKnownPosition();
+    } catch (_) {
+      return null;
     }
   }
 }

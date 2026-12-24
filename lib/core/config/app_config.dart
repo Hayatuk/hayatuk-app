@@ -1,6 +1,10 @@
+import 'package:flutter/foundation.dart';
+
 class AppConfig {
   static const apiUrl = String.fromEnvironment('API_URL');
   static const env = String.fromEnvironment('ENV');
+
+  static const fcmVapidKey = String.fromEnvironment('FCM_VAPID_KEY');
 
   static void assertValid() {
     if (env != 'dev' && env != 'prod') {
@@ -10,6 +14,11 @@ class AppConfig {
     }
     if (apiUrl.isEmpty) {
       throw StateError('API_URL not set. Build with --dart-define=API_URL=...');
+    }
+    if (kIsWeb && fcmVapidKey.isEmpty) {
+      throw StateError(
+        'FCM_VAPID_KEY not set. Build with --dart-define=FCM_VAPID_KEY=...',
+      );
     }
   }
 

@@ -579,4 +579,48 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hospitalHint => 'مثال: مستشفى باتنة';
+
+  @override
+  String get installTitle => 'ثبّت حياتك على iPhone';
+
+  @override
+  String get installWhy =>
+      'لا يمكن لحياتك تنبيهك بطلبات الدم القريبة إلا بعد إضافته إلى الشاشة الرئيسية.';
+
+  @override
+  String get installStepShare => 'اضغط على زر المشاركة في Safari';
+
+  @override
+  String get installStepAdd => 'اختر «إضافة إلى الشاشة الرئيسية»';
+
+  @override
+  String get installStepOpen => 'افتح حياتك من الشاشة الرئيسية';
+
+  @override
+  String get installUseSafari =>
+      'تستخدم Chrome أو متصفحاً آخر؟ افتح هذه الصفحة في Safari أولاً.';
+
+  @override
+  String get unsupportedTitle => 'حياتك تطبيق للهاتف';
+
+  @override
+  String get unsupportedAndroidBody =>
+      'على Android، ثبّت حياتك من Google Play لتلقي تنبيهات طلبات الدم القريبة منك.';
+
+  @override
+  String get unsupportedDesktopBody =>
+      'يعمل حياتك على الهاتف، حيث يستخدم موقعك للعثور على طلبات الدم القريبة منك. افتح hayatuk.org على هاتفك للحصول عليه.';
+
+  @override
+  String get getOnGooglePlay => 'احصل عليه من Google Play';
+
+  @override
+  String get visitWebsite => 'زيارة hayatuk.org';
+
+  @override
+  String get enableNotificationsBody =>
+      'فعّل الإشعارات لتصلك طلبات الدم القريبة منك.';
+
+  @override
+  String get enableNotificationsAction => 'تفعيل';
 }
