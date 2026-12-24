@@ -60,18 +60,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       final fuzzyLng = fuzzyCoordinate(realLng);
 
       // Update server location + region in background
-      _geocodingService
-          .resolveRegion(position.latitude, position.longitude)
-          .then((region) {
-            if (!mounted) return;
-            ref
-                .read(userControllerProvider.notifier)
-                .updateLocation(lat: fuzzyLat, lng: fuzzyLng, region: region);
-          });
+      _geocodingService.resolveRegion(fuzzyLat, fuzzyLng).then((region) {
+        if (!mounted) return;
+        ref
+            .read(userControllerProvider.notifier)
+            .updateLocation(lat: fuzzyLat, lng: fuzzyLng, region: region);
+      });
 
       await ref
           .read(nearbyRequestsControllerProvider.notifier)
-          .fetch(lat: position.latitude, lng: position.longitude);
+          .fetch(lat: fuzzyLat, lng: fuzzyLng);
 
       ref.read(acceptancesControllerProvider.notifier).fetch();
 
